@@ -1,4 +1,5 @@
 #include "tokenizer.h"
+#include <iostream>
 
 std::vector<Token> Tokenizer::tokenize(const std::string input) {
   std::vector<Token> tokens;
@@ -21,7 +22,8 @@ std::vector<Token> Tokenizer::tokenize(const std::string input) {
       tokens.push_back(tkn);
       ++index;
     } else {
-      ++index;
+      std::cerr << "Unexpected char: '" << ch << "'\n";
+      std::exit(1);
     }
   }
   tokens.push_back({ TokenType::End, "" });
